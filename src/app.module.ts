@@ -11,20 +11,23 @@ import { SupportTeamMemberModule } from './api/support-team-member/support-team-
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({
+      envFilePath: [`.env.${process.env.NODE_ENV}`, '.env'],
+      isGlobal: true,
+    }),
     TypeOrmModule.forRoot({
-      type: process.env.DATABASE_TYPE as any || 'mysql',
+      type: (process.env.DATABASE_TYPE as any) || 'mysql',
       host: process.env.DATABASE_HOST || 'localhost',
       port: parseInt(process.env.DATABASE_PORT) || 3306,
-      username  : process.env.DATABASE_USERNAME || 'root',
-      password  : process.env.DATABASE_PASSWORD || '',
+      username: process.env.DATABASE_USERNAME || 'root',
+      password: process.env.DATABASE_PASSWORD || '',
       database: process.env.DATABASE || 'uamapp',
       entities: [],
       autoLoadEntities: true,
       synchronize: false,
-      extra : {
-        connectionLimit: 100
-      }
+      extra: {
+        connectionLimit: 100,
+      },
     }),
     UserModule,
     TeamModule,
@@ -32,7 +35,7 @@ import { SupportTeamMemberModule } from './api/support-team-member/support-team-
     MemberModule,
     SupportTeamModule,
     SupportTeamMemberModule,
-  ]
+  ],
 })
 export class AppModule {
   constructor(private dataSource: DataSource) {}
